@@ -1,16 +1,22 @@
 #include <stdio.h>
-/*  当fahr = 0,20,...,300,分别
-    打印华式温度和摄氏温度对照表 */
-int main() {
-    
-    float start = 1.0,end = 150.0,step = 1;
-    int result;
 
-    while (start <= end) {
-        result = start * 9.0 / 5.0 + 32;
-        printf("%3d %6f\n",result,start);
-        start += step;
+int main() {
+    float celsius, fahrenheit;
+    int lower = 0;      // 温度表下限
+    int upper = 100;    // 温度表上限
+    int step = 10;      // 步长
+
+    // 打印表头
+    printf("摄氏温度与华氏温度转换表\n");
+    printf("摄氏度\t华氏度\n");
+    printf("-----------------\n");
+
+    celsius = lower;
+    while (celsius <= upper) {
+        fahrenheit = celsius * 9.0 / 5.0 + 32.0;
+        printf("%.0f\t%.1f\n", celsius, fahrenheit);
+        celsius += step;
     }
-    
+
     return 0;
 }
