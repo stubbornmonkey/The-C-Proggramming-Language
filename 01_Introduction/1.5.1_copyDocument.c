@@ -2,7 +2,7 @@
 /* 借助getchar和putchar 做文件复制 */
 /* 基本思想
 读一个字符
-whike(该字符不是文件结束指示符) {
+while(该字符不是文件结束指示符) {
     输出刚读入的字符
     读下一个字符
 }
@@ -16,5 +16,6 @@ int main() {
         putchar(c);
         c = getchar();
     }
+
     return 0;
 }
