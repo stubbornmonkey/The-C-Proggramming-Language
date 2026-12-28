@@ -1,48 +1,31 @@
 #include <stdio.h>
-#include<limits.h>
-/* 编写一个程序以确定分别由signed及unsigned限定的char、short、int与long类型变量的取值范围。
-采用打印标准头文件中的相应值以及直接计算两种方式实现*/
-int main() {
-    /* ========== 方法一：从标准头文件 <limits.h> 中读取 ========== */
-    printf("signed char: %d ~ %d\n",SCHAR_MIN,SCHAR_MIN);
-    printf("unsigned char: 0 ~ %d\n",UCHAR_MAX);
-    printf("signed short: %d ~ %d\n",SHRT_MIN,SHRT_MAX);
-    printf("unsigned short: 0 ~ %d\n",USHRT_MAX);
-    printf("signed int: %d ~ %d\n",INT_MIN,INT_MAX);
-    printf("unsigned int: 0 ~ %u\n",UINT_MAX); // int 32位
-    printf("signed long: %ld ~ %ld\n",LONG_MIN,LONG_MAX);
-    printf("unsigned long: 0 ~ %lu\n\n",ULONG_MAX);// long 32位
-    /* ========== 方法二：直接计算（基于位运算，假设采用补码表示） ========== */
-    /* char */
-    unsigned char uc_max = (unsigned char) ~0;// 全是一
-    signed char sc_max = (signed char) (uc_max >> 1);
-    signed char sc_min = -sc_max - 1; // 补码最小负值
+#include <windows.h>
+// 头文件<limits.h> 定义了一些表示整型大小的常量
+#include <limits.h>
 
-    printf("signed char: %d ~ %d\n",sc_min,sc_max);
-    printf("unsigned char: 0 ~ %d\n",uc_max);
-
-    /* short */
-    unsigned short u_shrt_max = (unsigned short) ~0;
-    signed short s_shrt_max = (signed short) (u_shrt_max >> 1);
-    signed short s_shrt_min = -s_shrt_max - 1;
-
-    printf("signed short: %d ~ %d\n",s_shrt_min,s_shrt_max);
-    printf("unsigned short: 0 ~ %d\n",u_shrt_max);
-    
-    /* int */
-    unsigned int u_int_max = (unsigned int) ~0;
-    signed int s_int_max = (signed int) (u_int_max >> 1);
-    signed int s_int_min = -s_int_max - 1;
-
-    printf("signed int: %d ~ %d\n",s_int_min,s_int_max);
-    printf("unsigned int: 0 ~ %u\n",u_int_max); // int 32位
-
-    /* long */
-    unsigned long u_long_max = (unsigned long) ~0;
-    signed long s_long_max = (signed long) (u_long_max >> 1);
-    signed long s_long_min = -s_long_max - 1;
-
-    printf("signed long: %ld ~ %ld\n",s_long_min,s_long_max);
-    printf("unsigned long: 0 ~ %lu\n\n",u_long_max);// long 32位
+int main() 
+{
+    SetConsoleCP(CP_UTF8);      // 设置输入编码为 UTF-8
+    SetConsoleOutputCP(CP_UTF8); // 设置输出编码为 UTF-8
+    // char类型的位数
+    int cl = CHAR_BIT;
+    printf("char类型的位数：%d\n",cl);
+    // char类型的最大值
+    char char_max = CHAR_MAX;
+    printf("char类型的最大值：%d\n",char_max);
+    // char类型的最小值
+    char char_min = CHAR_MIN;
+    printf("char类型的最小值: %d\n",char_min);
+    // int类型的最大值 32位
+    int int_max = INT_MAX;
+    printf("int类型的最小值: %d\n",int_max);
+    // int类型的最小值 
+    int int_min = INT_MIN;
+    printf("int类型的最小值: %d\n",int_min);
+    // long类型的最大值 32位
+    long long_max = LONG_MAX;
+    printf("long类型的最大值: %ld\n",long_max);
+    long long_min = LONG_MIN;
+    printf("long类型的最小值: %ld\n",long_min);
     return 0;
 }
